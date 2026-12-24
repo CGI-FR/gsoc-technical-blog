@@ -493,7 +493,7 @@ class OutlookSqliteStore:
             )
         ]
         for table in tables:
-            columns = [row["name"] for row in self.conn.execute(f"pragma table_info({table})")]
+            columns = [row["name"] for row in self.conn.execute("pragma table_info(\"" + table.replace("\"", "\"\"") + "\")")]
             if "Record_RecordID" not in columns or "Account_Name" not in columns:
                 continue
 
@@ -502,7 +502,7 @@ class OutlookSqliteStore:
             if has_email_address:
                 select_columns.append("Account_EmailAddress")
 
-            rows = self.conn.execute(f"select {', '.join(select_columns)} from {table}")
+            rows = self.conn.execute(f"select {', '.join(select_columns)} from \"" + table.replace("\"", "\"\"") + "\"")
             for row in rows:
                 account_id = row["Record_RecordID"]
                 account_name = s(row["Account_Name"]).strip()
