@@ -105,7 +105,8 @@ def suppress_qt_font_warnings():
             _QT_PREVIOUS_MESSAGE_HANDLER(mode, context, message)
             return
         prefix = f"{category}: " if category and not text.startswith(f"{category}:") else ""
-        sys.stderr.write(f"{prefix}{text}\n")
+        if sys.stderr is not None:
+            sys.stderr.write(f"{prefix}{text}\n")
 
     _QT_PREVIOUS_MESSAGE_HANDLER = qInstallMessageHandler(filtered_qt_message_handler)
     _QT_MESSAGE_FILTER_INSTALLED = True
